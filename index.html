@@ -3,251 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog Laptop & HP — Pengembalian & Tukar Unit</title>
+  <title>Pengajuan Pengembalian &amp; Tukar Unit</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-2: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --warn: #f59e0b;
-      --ok: #22c55e;
-      --border: rgba(148, 163, 184, 0.22);
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #2563eb;
+      --primary-d: #1d4ed8;
+      --warn-bg: #fff7ed;
+      --warn-line: #fdba74;
+      --warn-text: #9a3412;
+      --err: #dc2626;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 24px 16px 70px;
+      line-height: 1.5;
     }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { padding: 8px 4px 0; }
+    header h1 { font-size: 22px; margin: 8px 0 4px; }
+    header p { margin: 0; color: var(--muted); font-size: 14px; }
 
-    .container { max-width: 1060px; margin: 0 auto; }
-
-    header { margin-bottom: 24px; }
-    header h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 6px; }
-    header p { color: var(--muted); }
-
-    .filter-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .filter-btn {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      color: #082f49;
-      font-weight: 700;
-      border-color: transparent;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin-bottom: 34px;
-    }
-
-    .unit-card {
+    .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .badge-cat { background: rgba(148, 163, 184, 0.16); color: #e2e8f0; }
-    .badge-os { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
-
-    .specs { list-style: none; font-size: 0.88rem; color: #cbd5e1; margin-top: 6px; }
-    .specs li { margin-bottom: 3px; }
-
-    .expect-note {
-      font-size: 0.8rem;
-      background: rgba(245, 158, 11, 0.12);
-      border-left: 3px solid var(--warn);
-      color: #fde68a;
-      padding: 8px 10px;
-      border-radius: 6px;
-    }
-
-    .btn-select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--accent);
-      background: transparent;
-      color: var(--accent);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-select:hover {
-      background: var(--accent);
-      color: #082f49;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 24px;
-    }
-
-    .panel h2 { font-size: 1.25rem; margin-bottom: 6px; }
-    .panel .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-    }
-
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
-
-    select, textarea, input[type="text"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-
-    textarea { min-height: 90px; resize: vertical; }
-
-    .chk-line {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-      font-size: 0.86rem;
-      color: #e2e8f0;
-      margin-bottom: 14px;
-    }
-
-    .btn-submit {
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #082f49;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .status-box {
-      display: none;
+      padding: 20px;
       margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .card h2 { font-size: 16px; margin: 0 0 14px; display: flex; align-items: center; }
+    .step {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      font-size: 13px; font-weight: 700; margin-right: 8px; flex-shrink: 0;
     }
 
-    .status-box.show { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; }
+    .field.full { grid-column: 1 / -1; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 
-    .check-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #86efac;
-      margin-bottom: 8px;
-    }
-
-    .warn-box {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-    }
-
-    .calc-summary {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .calc-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 10px;
-    }
-
-    .calc-card small { color: var(--muted); display: block; font-size: 0.78rem; }
-    .calc-card strong { font-size: 1rem; }
-
-    .action-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-wa-retur {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: none;
-      background: #f59e0b;
-      color: #1c1917;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-cancel-retur {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--ok);
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .exchange-box {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: var(--card-2);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-    }
-
-    .exchange-box.show { display: block; }
-
-    .btn-wa-exchange {
-      margin-top: 12px;
-      padding: 11px 16
+    label { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .hint {
