@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog Laptop & HP — Pusat Pengembalian & Tukar Unit</title>
+  <title>Katalog Laptop & HP — Pengembalian & Tukar Unit (Input Manual)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -13,7 +13,6 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --warn: #f59e0b;
-      --danger: #ef4444;
       --ok: #22c55e;
       --border: rgba(148, 163, 184, 0.22);
     }
@@ -86,8 +85,7 @@
     .badge-cat { background: rgba(148, 163, 184, 0.16); color: #e2e8f0; }
     .badge-os { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
 
-    .price { font-size: 1.2rem; font-weight: 800; color: var(--accent); margin: 4px 0 8px; }
-    .specs { list-style: none; font-size: 0.88rem; color: #cbd5e1; }
+    .specs { list-style: none; font-size: 0.88rem; color: #cbd5e1; margin-top: 6px; }
     .specs li { margin-bottom: 3px; }
 
     .expect-note {
@@ -126,10 +124,16 @@
     .panel h2 { font-size: 1.25rem; margin-bottom: 6px; }
     .panel .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
 
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
 
-    select, textarea, input[type="text"] {
+    select, textarea, input[type="text"], input[type="number"] {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -260,7 +264,7 @@
   <div class="container">
     <header>
       <h1>Katalog Laptop &amp; HP — Pengembalian &amp; Tukar Unit</h1>
-      <p>Cek detail sistem &amp; kondisi unit (Laptop ChromeOS / Windows &amp; HP iOS / Android), serta alur pengajuan pengembalian atau tukar tambah unit.</p>
+      <p>Daftar unit laptop dan HP dengan info sistem/ekspektasi unit serta form pengembalian / tukar tambah unit dengan pengisian harga manual.</p>
     </header>
 
     <div class="filter-bar">
@@ -273,16 +277,22 @@
 
     <section class="panel" id="returnSection">
       <h2>Form Pengajuan Pengembalian Unit</h2>
-      <p class="sub">Pilih unit yang sudah dibeli, jelaskan alasan pengembalian, lalu klik tombol kirim alasan untuk melihat status &amp; opsi lanjutan.</p>
+      <p class="sub">Pilih unit, isi harga transaksi unit secara manual, tulis alasan pengembalian, lalu klik tombol kirim alasan.</p>
 
-      <div class="field">
-        <label for="returnUnit">Unit yang Diajukan Kembali</label>
-        <select id="returnUnit"></select>
+      <div class="row-2">
+        <div class="field">
+          <label for="returnUnit">Unit yang Diajukan Kembali</label>
+          <select id="returnUnit"></select>
+        </div>
+        <div class="field">
+          <label for="manualOldPrice">Harga Unit Lama (Isi Manual, Rp)</label>
+          <input type="number" id="manualOldPrice" min="0" step="1000" placeholder="Ketik harga beli unit (contoh: 1500000)" />
+        </div>
       </div>
 
       <div class="field">
         <label for="returnReason">Penjelasan Alasan Pengembalian</label>
-        <textarea id="returnReason" placeholder="Contoh: Saya kira sistemnya Windows, ternyata Chromebook / tidak sesuai ekspektasi saya..."></textarea>
+        <textarea id="returnReason" placeholder="Jelaskan alasan pengembalian (misalnya: minta Windows padahal unit Chromebook / tidak sesuai ekspektasi)..."></textarea>
       </div>
 
       <label class="chk-line">
@@ -295,21 +305,21 @@
       <div class="status-box" id="statusBox">
         <div class="check-title">✓ Kiriman anda telah di kirimkan</div>
         <div class="warn-box">
-          <strong>Pemberitahuan Penting:</strong> Pengajuan pengembalian Anda <strong>belum tentu memenuhi syarat pengembalian</strong> (wajib cek kondisi fisik, kelengkapan, batas waktu, serta kelayakan klaim). <strong>Apabila memenuhi syarat pengembalian, PASTI ada potongan 50%</strong> dari nilai unit.
+          <strong>Pemberitahuan Penting:</strong> Pengajuan pengembalian Anda <strong>belum tentu memenuhi syarat pengembalian</strong>. <strong>Apabila memenuhi syarat pengembalian, PASTI ada potongan 50%</strong> dari harga unit yang diinputkan.
         </div>
 
         <div class="calc-summary">
           <div class="calc-card">
-            <small>Harga Unit Awal</small>
-            <strong id="sumOrigPrice">-</strong>
+            <small>Harga Unit Lama (Input Manual)</small>
+            <strong id="sumOrigPrice">Rp 0</strong>
           </div>
           <div class="calc-card">
             <small>Potongan Jika Memenuhi Syarat (50%)</small>
-            <strong id="sumCut50" style="color: #fca5a5;">-</strong>
+            <strong id="sumCut50" style="color: #fca5a5;">Rp 0 (50%)</strong>
           </div>
           <div class="calc-card">
             <small>Estimasi Maksimal Kembali (Setelah Potongan 50%)</small>
-            <strong id="sumBack50" style="color: #86efac;">-</strong>
+            <strong id="sumBack50" style="color: #86efac;">Rp 0</strong>
           </div>
         </div>
 
@@ -319,275 +329,22 @@
         </div>
 
         <div class="exchange-box" id="exchangeBox">
-          <h3 style="margin-bottom: 6px;">Opsi Batal Retur: Pilih Unit Baru &amp; Tambah Uang</h3>
+          <h3 style="margin-bottom: 6px;">Opsi Batal Retur: Tambah Uang &amp; Beli Unit Sesuai Ekspektasi di Sini</h3>
           <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">
-            Barang tidak jadi dikembalikan ke sistem retur potongan 50%. Pilih unit yang sesuai ekspektasi kamu di bawah ini, lalu tambahkan selisih uang untuk dikirim ke alamat kamu.
+            Barang tidak jadi dikembalikan lewat jalur retur potongan 50%. Pilih unit pengganti dan isi harga unit baru secara manual untuk dikirim sesuai ekspektasi pelanggan.
           </p>
 
-          <div class="field">
-            <label for="newUnitSelect">Pilih Unit Pengganti Sesuai Ekspektasi</label>
-            <select id="newUnitSelect"></select>
+          <div class="row-2">
+            <div class="field">
+              <label for="newUnitSelect">Pilih Unit Pengganti</label>
+              <select id="newUnitSelect"></select>
+            </div>
+            <div class="field">
+              <label for="manualNewPrice">Harga Unit Baru (Isi Manual, Rp)</label>
+              <input type="number" id="manualNewPrice" min="0" step="1000" placeholder="Ketik harga unit baru sesuai kesepakatan" />
+            </div>
           </div>
 
           <div class="field">
             <label for="customerAddress">Alamat Pengiriman Tujuan</label>
-            <input type="text" id="customerAddress" placeholder="Masukkan alamat lengkap pengiriman..." />
-          </div>
-
-          <div class="calc-summary">
-            <div class="calc-card">
-              <small>Nilai Unit Lama</small>
-              <strong id="exOldPrice">-</strong>
-            </div>
-            <div class="calc-card">
-              <small>Harga Unit Baru Pilihan</small>
-              <strong id="exNewPrice">-</strong>
-            </div>
-            <div class="calc-card">
-              <small>Estimasi Tambah Uang</small>
-              <strong id="exTopUp" style="color: var(--accent);">-</strong>
-            </div>
-          </div>
-
-          <button class="btn-wa-exchange" id="btnWaExchange">Kirim Pesanan Tukar / Tambah Uang ke WA</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const WA_NUMBER = "6281234567890"; // Ganti nomor WA admin konter
-    const DEDUCTION_RATE = 0.50; // Potongan 50%
-
-    const UNITS = [
-      {
-        id: "LPT-CB1",
-        category: "laptop",
-        catLabel: "LAPTOP",
-        osLabel: "CHROMEOS",
-        name: "Chromebook Unit Kerja Ringan",
-        price: 1450000,
-        specs: ["Sistem ChromeOS (bukan Windows)", "Cocok untuk browser, Google Docs/Sheets, kelas online", "Kondisi tercek & siap pakai"],
-        note: "Bukan Windows. Tidak menjalankan file .exe Windows secara langsung."
-      },
-      {
-        id: "LPT-WN1",
-        category: "laptop",
-        catLabel: "LAPTOP",
-        osLabel: "WINDOWS",
-        name: "Laptop Windows Kantoran / Kuliah",
-        price: 2850000,
-        specs: ["Sistem operasi Windows sesuai deskripsi", "Mendukung aplikasi Windows standar", "Kelengkapan unit + charger"],
-        note: "Pastikan cek detail spesifikasi & kondisi fisik unit."
-      },
-      {
-        id: "HP-IOS1",
-        category: "hp",
-        catLabel: "HP / IPHONE",
-        osLabel: "IOS",
-        name: "Unit iPhone Siap Pakai",
-        price: 3200000,
-        specs: ["Sistem iOS, sinyal & fungsi utama tercek", "Detail baterai & kondisi fisik sesuai catatan unit", "Kelengkapan sesuai deskripsi"],
-        note: "Perhatikan kondisi unit & kelengkapan sebelum transaksi."
-      },
-      {
-        id: "HP-AND1",
-        category: "hp",
-        catLabel: "HP / ANDROID",
-        osLabel: "ANDROID",
-        name: "Unit Smartphone Android",
-        price: 1650000,
-        specs: ["Sistem Android, layar & tombol fungsi normal", "Cocok komunikasi harian, sosmed, aplikasi Android", "Kelengkapan sesuai deskripsi"],
-        note: "Pastikan tipe & kapasitas penyimpanan sesuai kebutuhan."
-      }
-    ];
-
-    const rupiah = (n) => new Intl.NumberFormat("id-ID", {
-      style: "currency",
-      currency: "IDR",
-      maximumFractionDigits: 0
-    }).format(n);
-
-    const grid = document.getElementById("catalogGrid");
-    const returnUnitSelect = document.getElementById("returnUnit");
-    const newUnitSelect = document.getElementById("newUnitSelect");
-    const statusBox = document.getElementById("statusBox");
-    const exchangeBox = document.getElementById("exchangeBox");
-
-    let submittedReasonData = null;
-
-    function getSelectedOldUnit() {
-      return UNITS.find((u) => u.id === returnUnitSelect.value) || UNITS[0];
-    }
-
-    function getSelectedNewUnit() {
-      return UNITS.find((u) => u.id === newUnitSelect.value) || UNITS[0];
-    }
-
-    function updateReturnNumbers() {
-      const unit = getSelectedOldUnit();
-      const cut = Math.round(unit.price * DEDUCTION_RATE);
-      const back = unit.price - cut;
-      document.getElementById("sumOrigPrice").textContent = rupiah(unit.price);
-      document.getElementById("sumCut50").textContent = `${rupiah(cut)} (50%)`;
-      document.getElementById("sumBack50").textContent = rupiah(back);
-      updateExchangeNumbers();
-    }
-
-    function updateExchangeNumbers() {
-      const oldUnit = getSelectedOldUnit();
-      const newUnit = getSelectedNewUnit();
-      const diff = newUnit.price - oldUnit.price;
-
-      document.getElementById("exOldPrice").textContent = rupiah(oldUnit.price);
-      document.getElementById("exNewPrice").textContent = rupiah(newUnit.price);
-
-      if (diff > 0) {
-        document.getElementById("exTopUp").textContent = `Tambah ${rupiah(diff)}`;
-      } else if (diff < 0) {
-        document.getElementById("exTopUp").textContent = `Selisih ${rupiah(Math.abs(diff))} (Konfirmasi Admin)`;
-      } else {
-        document.getElementById("exTopUp").textContent = rupiah(0);
-      }
-    }
-
-    function renderCatalog(filter = "all") {
-      grid.innerHTML = "";
-      const items = UNITS.filter((u) => filter === "all" || u.category === filter);
-
-      items.forEach((u) => {
-        const card = document.createElement("div");
-        card.className = "unit-card";
-        card.innerHTML = `
-          <div>
-            <div class="badge-row">
-              <span class="badge badge-cat">${u.catLabel}</span>
-              <span class="badge badge-os">${u.osLabel}</span>
-            </div>
-            <h3>${u.name}</h3>
-            <div class="price">${rupiah(u.price)}</div>
-            <ul class="specs">
-              ${u.specs.map((s) => `<li>• ${s}</li>`).join("")}
-            </ul>
-            <div class="expect-note" style="margin-top: 10px;">${u.note}</div>
-          </div>
-          <button class="btn-select" data-id="${u.id}">Pilih Unit Ini untuk Form Retur</button>
-        `;
-
-        card.querySelector(".btn-select").addEventListener("click", () => {
-          returnUnitSelect.value = u.id;
-          updateReturnNumbers();
-          document.getElementById("returnSection").scrollIntoView({ behavior: "smooth" });
-        });
-
-        grid.appendChild(card);
-      });
-    }
-
-    function populateSelects() {
-      UNITS.forEach((u) => {
-        const opt1 = document.createElement("option");
-        opt1.value = u.id;
-        opt1.textContent = `${u.name} (${u.osLabel}) — ${rupiah(u.price)}`;
-        returnUnitSelect.appendChild(opt1);
-
-        const opt2 = document.createElement("option");
-        opt2.value = u.id;
-        opt2.textContent = `${u.name} (${u.osLabel}) — ${rupiah(u.price)}`;
-        newUnitSelect.appendChild(opt2);
-      });
-
-      if (UNITS.length > 1) {
-        newUnitSelect.value = UNITS[1].id;
-      }
-    }
-
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderCatalog(btn.dataset.filter);
-      });
-    });
-
-    returnUnitSelect.addEventListener("change", updateReturnNumbers);
-    newUnitSelect.addEventListener("change", updateExchangeNumbers);
-
-    document.getElementById("btnSendReason").addEventListener("click", () => {
-      const reason = document.getElementById("returnReason").value.trim();
-      const agreed = document.getElementById("returnAgree").checked;
-      const unit = getSelectedOldUnit();
-
-      if (!reason) {
-        alert("Silakan isi penjelasan alasan pengembalian terlebih dahulu.");
-        return;
-      }
-      if (!agreed) {
-        alert("Silakan centang persetujuan bahwa pengajuan belum tentu memenuhi syarat dan bila memenuhi syarat ada potongan 50%.");
-        return;
-      }
-
-      submittedReasonData = {
-        unit,
-        reason,
-        sentAt: new Date().toLocaleString("id-ID")
-      };
-
-      updateReturnNumbers();
-      statusBox.classList.add("show");
-      exchangeBox.classList.remove("show");
-      statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    document.getElementById("btnWaRetur").addEventListener("click", () => {
-      const unit = submittedReasonData ? submittedReasonData.unit : getSelectedOldUnit();
-      const reason = submittedReasonData ? submittedReasonData.reason : document.getElementById("returnReason").value.trim();
-      const cut = Math.round(unit.price * DEDUCTION_RATE);
-      const back = unit.price - cut;
-
-      const text = encodeURIComponent(
-        `Halo Admin, saya telah mengirimkan alasan pengembalian di website:\n` +
-        `- Unit: ${unit.name} [${unit.id}] (${unit.osLabel})\n` +
-        `- Harga Awal: ${rupiah(unit.price)}\n` +
-        `- Alasan: ${reason}\n` +
-        `- Catatan: Saya paham belum tentu memenuhi syarat retur, dan jika memenuhi syarat ada potongan 50% (${rupiah(cut)}, estimasi kembali ${rupiah(back)} belum ongkir).`
-      );
-      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank");
-    });
-
-    document.getElementById("btnCancelRetur").addEventListener("click", () => {
-      exchangeBox.classList.add("show");
-      updateExchangeNumbers();
-      exchangeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    document.getElementById("btnWaExchange").addEventListener("click", () => {
-      const oldUnit = getSelectedOldUnit();
-      const newUnit = getSelectedNewUnit();
-      const diff = newUnit.price - oldUnit.price;
-      const addr = document.getElementById("customerAddress").value.trim() || "(Belum diisi)";
-      const reason = document.getElementById("returnReason").value.trim() || "-";
-
-      const diffText = diff > 0
-        ? `Tambah uang: ${rupiah(diff)}`
-        : diff < 0
-          ? `Selisih harga: ${rupiah(Math.abs(diff))} (konfirmasi admin)`
-          : `Tambah uang: Rp 0`;
-
-      const text = encodeURIComponent(
-        `Halo Admin, barang TIDAK JADI DIKEMBALIKAN via retur potongan 50%. Saya ingin tukar / beli unit yang sesuai ekspektasi:\n` +
-        `- Unit Semula: ${oldUnit.name} (${rupiah(oldUnit.price)})\n` +
-        `- Alasan Awal: ${reason}\n` +
-        `- Unit Baru Dipilih: ${newUnit.name} [${newUnit.id}] (${newUnit.osLabel} — ${rupiah(newUnit.price)})\n` +
-        `- ${diffText}\n` +
-        `- Alamat Kirim: ${addr}`
-      );
-      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank");
-    });
-
-    populateSelects();
-    renderCatalog();
-    updateReturnNumbers();
-  </script>
-</body>
-</html>
+            <input type="text" id="customerAddress" placeholder="Masukkan alamat lengkap tujuan pengiriman..."
