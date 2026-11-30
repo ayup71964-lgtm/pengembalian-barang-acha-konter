@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Laptop & HP — Pusat Pengembalian & Tukar Unit</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --ok: #22c55e;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 70px;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    header { margin-bottom: 24px; }
+    header h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 6px; }
+    header p { color: var(--muted); }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .unit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-cat { background: rgba(148, 163, 184, 0.16); color: #e2e8f0; }
+    .badge-os { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--accent); margin: 4px 0 8px; }
+    .specs { list-style: none; font-size: 0.88rem; color: #cbd5e1; }
+    .specs li { margin-bottom: 3px; }
+
+    .expect-note {
+      font-size: 0.8rem;
+      background: rgba(245, 158, 11, 0.12);
+      border-left: 3px solid var(--warn);
+      color: #fde68a;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    .btn-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-select:hover {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .panel h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .panel .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+
+    select, textarea, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .chk-line {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .btn-submit {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .status-box.show { display: block; }
+
+    .check-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #86efac;
+      margin-bottom: 8px;
+    }
+
+    .warn-box {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .calc-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .calc-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .calc-card small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .calc-card strong { font-size: 1rem; }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-wa-retur {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #f59e0b;
+      color: #1c1917;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-cancel-retur {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--ok);
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .exchange-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .exchange-box.show { display: block; }
+
+    .btn-wa-exchange {
+      margin-top: 12px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ok);
+      color: #052e16;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Katalog Laptop &amp; HP — Pengembalian &amp; Tukar Unit</h1>
+      <p>Cek detail sistem &amp; kondisi unit (Laptop ChromeOS / Windows &amp; HP iOS / Android), serta alur pengajuan pengembalian atau tukar tambah unit.</p>
+    </header>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Semua Unit</button>
+      <button class="filter-btn" data-filter="laptop">Laptop</button>
+      <button class="filter-btn" data-filter="hp">HP / Smartphone</button>
+    </div>
+
+    <div class="grid" id="catalogGrid"></div>
+
+    <section class="panel" id="returnSection">
+      <h2>Form Pengajuan Pengembalian Unit</h2>
+      <p class="sub">Pilih unit yang sudah dibeli, jelaskan alasan pengembalian, lalu klik tombol kirim alasan untuk melihat status &amp; opsi lanjutan.</p>
+
+      <div class="field">
+        <label for="returnUnit">Unit yang Diajukan Kembali</label>
+        <select id="returnUnit"></select>
+      </div>
+
+      <div class="field">
+        <label for="returnReason">Penjelasan Alasan Pengembalian</label>
+        <textarea id="returnReason" placeholder="Contoh: Saya kira sistemnya Windows, ternyata Chromebook / tidak sesuai ekspektasi saya..."></textarea>
+      </div>
+
+      <label class="chk-line">
+        <input type="checkbox" id="returnAgree" />
+        <span>Saya memahami bahwa pengajuan ini <strong>belum tentu memenuhi syarat pengembalian</strong>, dan apabila memenuhi syarat akan dikenakan <strong>potongan 50%</strong> (belum termasuk ongkir).</span>
+      </label>
+
+      <button class="btn-submit" id="btnSendReason">Kirim Alasan Pengembalian</button>
+
+      <div class="status-box" id="statusBox">
+        <div class="check-title">✓ Kiriman anda telah di kirimkan</div>
+        <div class="warn-box">
+          <strong>Pemberitahuan Penting:</strong> Pengajuan pengembalian Anda <strong>belum tentu memenuhi syarat pengembalian</strong> (wajib cek kondisi fisik, kelengkapan, batas waktu, serta kelayakan klaim). <strong>Apabila memenuhi syarat pengembalian, PASTI ada potongan 50%</strong> dari nilai unit.
+        </div>
+
+        <div class="calc-summary">
+          <div class="calc-card">
+            <small>Harga Unit Awal</small>
+            <strong id="sumOrigPrice">-</strong>
+          </div>
+          <div class="calc-card">
+            <small>Potongan Jika Memenuhi Syarat (50%)</small>
+            <strong id="sumCut50" style="color: #fca5a5;">-</strong>
+          </div>
+          <div class="calc-card">
+            <small>Estimasi Maksimal Kembali (Setelah Potongan 50%)</small>
+            <strong id="sumBack50" style="color: #86efac;">-</strong>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-wa-retur" id="btnWaRetur">Lanjut Konfirmasi Retur ke WA (Potongan 50%)</button>
+          <button class="btn-cancel-retur" id="btnCancelRetur">Barang Tidak Jadi Dikembalikan — Tambah Uang &amp; Beli Unit di Sini</button>
+        </div>
+
+        <div class="exchange-box" id="exchangeBox">
+          <h3 style="margin-bottom: 6px;">Opsi Batal Retur: Pilih Unit Baru &amp; Tambah Uang</h3>
+          <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">
+            Barang tidak jadi dikembalikan ke sistem retur potongan 50%. Pilih unit yang sesuai ekspektasi kamu di bawah ini, lalu tambahkan selisih uang untuk dikirim ke alamat kamu.
+          </p>
+
+          <div class="field">
+            <label for="newUnitSelect">Pilih Unit Pengganti Sesuai Ekspektasi</label>
+            <select id="newUnitSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="customerAddress">Alamat Pengiriman Tujuan</label>
+            <input type="text" id="customerAddress" placeholder="Masukkan alamat lengkap pengiriman..." />
+          </div>
+
+          <div class="calc-summary">
+            <div class="calc-card">
+              <small>Nilai Unit Lama</small>
+              <strong id="exOldPrice">-</strong>
+            </div>
+            <div class="calc-card">
+              <small>Harga Unit Baru Pilihan</small>
+              <strong id="exNewPrice">-</strong>
+            </div>
+            <div class="calc-card">
+              <small>Estimasi Tambah Uang</small>
+              <strong id="exTopUp" style="color: var(--accent);">-</strong>
+            </div>
+          </div>
+
+          <button class="btn-wa-exchange" id="btnWaExchange">Kirim Pesanan Tukar / Tambah Uang ke WA</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const WA_NUMBER = "6281234567890"; // Ganti nomor WA admin konter
+    const DEDUCTION_RATE = 0.50; // Potongan 50%
+
+    const UNITS = [
+      {
+        id: "LPT-CB1",
+        category: "laptop",
+        catLabel: "LAPTOP",
+        osLabel: "CHROMEOS",
+        name: "Chromebook Unit Kerja Ringan",
+        price: 1450000,
+        specs: ["Sistem ChromeOS (bukan Windows)", "Cocok untuk browser, Google Docs/Sheets, kelas online", "Kondisi tercek & siap pakai"],
+        note: "Bukan Windows. Tidak menjalankan file .exe Windows secara langsung."
+      },
+      {
+        id: "LPT-WN1",
+        category: "laptop",
+        catLabel: "LAPTOP",
+        osLabel: "WINDOWS",
+        name: "Laptop Windows Kantoran / Kuliah",
+        price: 2850000,
+        specs: ["Sistem operasi Windows sesuai deskripsi", "Mendukung aplikasi Windows standar", "Kelengkapan unit + charger"],
+        note: "Pastikan cek detail spesifikasi & kondisi fisik unit."
+      },
+      {
+        id: "HP-IOS1",
+        category: "hp",
+        catLabel: "HP / IPHONE",
+        osLabel: "IOS",
+        name: "Unit iPhone Siap Pakai",
+        price: 3200000,
+        specs: ["Sistem iOS, sinyal & fungsi utama tercek", "Detail baterai & kondisi fisik sesuai catatan unit", "Kelengkapan sesuai deskripsi"],
+        note: "Perhatikan kondisi unit & kelengkapan sebelum transaksi."
+      },
+      {
+        id: "HP-AND1",
+        category: "hp",
+        catLabel: "HP / ANDROID",
+        osLabel: "ANDROID",
+        name: "Unit Smartphone Android",
+        price: 1650000,
+        specs: ["Sistem Android, layar & tombol fungsi normal", "Cocok komunikasi harian, sosmed, aplikasi Android", "Kelengkapan sesuai deskripsi"],
+        note: "Pastikan tipe & kapasitas penyimpanan sesuai kebutuhan."
+      }
+    ];
+
+    const rupiah = (n) => new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0
+    }).format(n);
+
+    const grid = document.getElementById("catalogGrid");
+    const returnUnitSelect = document.getElementById("returnUnit");
+    const newUnitSelect = document.getElementById("newUnitSelect");
+    const statusBox = document.getElementById("statusBox");
+    const exchangeBox = document.getElementById("exchangeBox");
+
+    let submittedReasonData = null;
+
+    function getSelectedOldUnit() {
+      return UNITS.find((u) => u.id === returnUnitSelect.value) || UNITS[0];
+    }
+
+    function getSelectedNewUnit() {
+      return UNITS.find((u) => u.id === newUnitSelect.value) || UNITS[0];
+    }
+
+    function updateReturnNumbers() {
+      const unit = getSelectedOldUnit();
+      const cut = Math.round(unit.price * DEDUCTION_RATE);
+      const back = unit.price - cut;
+      document.getElementById("sumOrigPrice").textContent = rupiah(unit.price);
+      document.getElementById("sumCut50").textContent = `${rupiah(cut)} (50%)`;
+      document.getElementById("sumBack50").textContent = rupiah(back);
+      updateExchangeNumbers();
+    }
+
+    function updateExchangeNumbers() {
+      const oldUnit = getSelectedOldUnit();
+      const newUnit = getSelectedNewUnit();
+      const diff = newUnit.price - oldUnit.price;
+
+      document.getElementById("exOldPrice").textContent = rupiah(oldUnit.price);
+      document.getElementById("exNewPrice").textContent = rupiah(newUnit.price);
+
+      if (diff > 0) {
+        document.getElementById("exTopUp").textContent = `Tambah ${rupiah(diff)}`;
+      } else if (diff < 0) {
+        document.getElementById("exTopUp").textContent = `Selisih ${rupiah(Math.abs(diff))} (Konfirmasi Admin)`;
+      } else {
+        document.getElementById("exTopUp").textContent = rupiah(0);
+      }
+    }
+
+    function renderCatalog(filter = "all") {
+      grid.innerHTML = "";
+      const items = UNITS.filter((u) => filter === "all" || u.category === filter);
+
+      items.forEach((u) => {
+        const card = document.createElement("div");
+        card.className = "unit-card";
+        card.innerHTML = `
+          <div>
+            <div class="badge-row">
+              <span class="badge badge-cat">${u.catLabel}</span>
+              <span class="badge badge-os">${u.osLabel}</span>
+            </div>
+            <h3>${u.name}</h3>
+            <div class="price">${rupiah(u.price)}</div>
+            <ul class="specs">
+              ${u.specs.map((s) => `<li>• ${s}</li>`).join("")}
+            </ul>
+            <div class="expect-note" style="margin-top: 10px;">${u.note}</div>
+          </div>
+          <button class="btn-select" data-id="${u.id}">Pilih Unit Ini untuk Form Retur</button>
+        `;
+
+        card.querySelector(".btn-select").addEventListener("click", () => {
+          returnUnitSelect.value = u.id;
+          updateReturnNumbers();
+          document.getElementById("returnSection").scrollIntoView({ behavior: "smooth" });
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function populateSelects() {
+      UNITS.forEach((u) => {
+        const opt1 = document.createElement("option");
+        opt1.value = u.id;
+        opt1.textContent = `${u.name} (${u.osLabel}) — ${rupiah(u.price)}`;
+        returnUnitSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = u.id;
+        opt2.textContent = `${u.name} (${u.osLabel}) — ${rupiah(u.price)}`;
+        newUnitSelect.appendChild(opt2);
+      });
+
+      if (UNITS.length > 1) {
+        newUnitSelect.value = UNITS[1].id;
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCatalog(btn.dataset.filter);
+      });
+    });
+
+    returnUnitSelect.addEventListener("change", updateReturnNumbers);
+    newUnitSelect.addEventListener("change", updateExchangeNumbers);
+
+    document.getElementById("btnSendReason").addEventListener("click", () => {
+      const reason = document.getElementById("returnReason").value.trim();
+      const agreed = document.getElementById("returnAgree").checked;
+      const unit = getSelectedOldUnit();
+
+      if (!reason) {
+        alert("Silakan isi penjelasan alasan pengembalian terlebih dahulu.");
+        return;
+      }
+      if (!agreed) {
+        alert("Silakan centang persetujuan bahwa pengajuan belum tentu memenuhi syarat dan bila memenuhi syarat ada potongan 50%.");
+        return;
+      }
+
+      submittedReasonData = {
+        unit,
+        reason,
+        sentAt: new Date().toLocaleString("id-ID")
+      };
+
+      updateReturnNumbers();
+      statusBox.classList.add("show");
+      exchangeBox.classList.remove("show");
+      statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("btnWaRetur").addEventListener("click", () => {
+      const unit = submittedReasonData ? submittedReasonData.unit : getSelectedOldUnit();
+      const reason = submittedReasonData ? submittedReasonData.reason : document.getElementById("returnReason").value.trim();
+      const cut = Math.round(unit.price * DEDUCTION_RATE);
+      const back = unit.price - cut;
+
+      const text = encodeURIComponent(
+        `Halo Admin, saya telah mengirimkan alasan pengembalian di website:\n` +
+        `- Unit: ${unit.name} [${unit.id}] (${unit.osLabel})\n` +
+        `- Harga Awal: ${rupiah(unit.price)}\n` +
+        `- Alasan: ${reason}\n` +
+        `- Catatan: Saya paham belum tentu memenuhi syarat retur, dan jika memenuhi syarat ada potongan 50% (${rupiah(cut)}, estimasi kembali ${rupiah(back)} belum ongkir).`
+      );
+      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank");
+    });
+
+    document.getElementById("btnCancelRetur").addEventListener("click", () => {
+      exchangeBox.classList.add("show");
+      updateExchangeNumbers();
+      exchangeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("btnWaExchange").addEventListener("click", () => {
+      const oldUnit = getSelectedOldUnit();
+      const newUnit = getSelectedNewUnit();
+      const diff = newUnit.price - oldUnit.price;
+      const addr = document.getElementById("customerAddress").value.trim() || "(Belum diisi)";
+      const reason = document.getElementById("returnReason").value.trim() || "-";
+
+      const diffText = diff > 0
+        ? `Tambah uang: ${rupiah(diff)}`
+        : diff < 0
+          ? `Selisih harga: ${rupiah(Math.abs(diff))} (konfirmasi admin)`
+          : `Tambah uang: Rp 0`;
+
+      const text = encodeURIComponent(
+        `Halo Admin, barang TIDAK JADI DIKEMBALIKAN via retur potongan 50%. Saya ingin tukar / beli unit yang sesuai ekspektasi:\n` +
+        `- Unit Semula: ${oldUnit.name} (${rupiah(oldUnit.price)})\n` +
+        `- Alasan Awal: ${reason}\n` +
+        `- Unit Baru Dipilih: ${newUnit.name} [${newUnit.id}] (${newUnit.osLabel} — ${rupiah(newUnit.price)})\n` +
+        `- ${diffText}\n` +
+        `- Alamat Kirim: ${addr}`
+      );
+      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank");
+    });
+
+    populateSelects();
+    renderCatalog();
+    updateReturnNumbers();
+  </script>
+</body>
+</html>
