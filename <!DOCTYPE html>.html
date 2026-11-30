@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Laptop & HP Konter — Info Unit & Kebijakan Retur</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    .notice-top {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .notice-top strong { color: var(--warn); }
+
+    header { margin-bottom: 24px; }
+    header h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 8px; }
+    header p { color: var(--muted); max-width: 760px; }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .unit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-cat {
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+
+    .badge-os {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 6px 0;
+    }
+
+    .spec-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .spec-list li { margin-bottom: 4px; }
+
+    .expect-box {
+      font-size: 0.82rem;
+      background: var(--card-soft);
+      border-left: 3px solid var(--warn);
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: #fde68a;
+      margin-top: 10px;
+    }
+
+    .agree-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .agree-row input { margin-top: 3px; }
+
+    .btn-wa {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--ok);
+      color: #052e16;
+      font-size: 0.95rem;
+    }
+
+    .btn-wa:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .section-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .section-box h2 { font-size: 1.25rem; margin-bottom: 12px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .calc-item {
+      background: var(--card-soft);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .calc-item small { color: var(--muted); display: block; }
+    .calc-item strong { font-size: 1.05rem; }
+
+    .policy-list {
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .policy-list li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="notice-top">
+      <strong>PERHATIAN EKSPEKTASI UNIT (LAPTOP &amp; HP):</strong> Pastikan membaca sistem operasi, kondisi fisik, serta kelengkapan tiap unit sebelum pembayaran. Perbedaan sistem (misalnya <strong>ChromeOS</strong> vs <strong>Windows</strong>, atau <strong>iOS</strong> vs <strong>Android</strong>) serta kondisi unit bekas/terbuka sudah tercantum agar tidak terjadi salah paham setelah barang dikirim.
+    </div>
+
+    <header>
+      <h1>Katalog Laptop &amp; HP Konter</h1>
+      <p>Pilihan unit laptop dan smartphone dengan detail sistem, kondisi unit, serta aturan pengembalian yang jelas sejak awal.</p>
+    </header>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Semua Unit</button>
+      <button class="filter-btn" data-filter="laptop">Laptop</button>
+      <button class="filter-btn" data-filter="hp">HP / Smartphone</button>
+    </div>
+
+    <div class="grid" id="catalogGrid"></div>
+
+    <section class="section-box">
+      <h2>Simulasi Estimasi Potongan Retur (Laptop &amp; HP)</h2>
+      <p style="color: var(--muted); font-size: 0.9rem;">
+        Berlaku apabila barang dikembalikan karena berubah pikiran, salah pilih sistem/tipe, atau tidak sesuai ekspektasi pribadi padahal spesifikasi &amp; kondisi sudah sesuai deskripsi (bukan cacat fungsi / salah kirim unit).
+      </p>
+      <div class="calc-grid">
+        <div class="calc-item">
+          <small>Pilih Unit (Laptop / HP)</small>
+          <select id="simUnit" style="width:100%; margin-top:6px; padding:6px; border-radius:6px; background:#0f172a; color:#fff; border:1px solid var(--border);"></select>
+        </div>
+        <div class="calc-item">
+          <small>Estimasi Potongan Retur (20%)</small>
+          <strong id="simDeduction">-</strong>
+        </div>
+        <div class="calc-item">
+          <small>Estimasi Dana Kembali (Belum Termasuk Ongkir)</small>
+          <strong id="simRefund" style="color: #86efac;">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <h2>Kebijakan Retur &amp; Pengembalian Dana</h2>
+      <ul class="policy-list">
+        <li><strong>Wajib Video Unboxing Tanpa Jeda:</strong> Rekam proses buka paket dari kondisi tersegel hingga unit dinyalakan/dicek sebagai syarat utama pengajuan komplain.</li>
+        <li><strong>Cacat Fungsi / Salah Kirim Unit:</strong> Jika unit bermasalah secara fungsi di luar keterangan iklan atau tidak sesuai unit yang disepakati, konter menangani melalui pengecekan/perbaikan/tukar unit sesuai kesepakatan.</li>
+        <li><strong>Retur Karena Salah Ekspektasi / Berubah Pikiran:</strong> Dikenakan potongan penanganan &amp; penyusutan kondisi unit (contoh 20%), serta ongkir kirim awal &amp; ongkir balik ditanggung pembeli setelah unit lolos pengecekan fisik dan kelengkapan.</li>
+        <li><strong>Batas Waktu Pelaporan:</strong> Klaim atau pengajuan retur diajukan maksimal <strong>1x24 jam</strong> sejak status pengiriman diterima.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const WA_NUMBER = "6281234567890"; // Ganti dengan nomor WA admin konter
+    const RETURN_RATE = 0.20;
+
+    const UNITS = [
+      {
+        id: "LPT-CB1",
+        category: "laptop",
+        catLabel: "LAPTOP",
+        osLabel: "CHROMEOS",
+        name: "Chromebook Unit Kerja Ringan",
+        price: 1450000,
+        specs: ["Sistem ChromeOS (bukan Windows)", "Cocok untuk browser, Google Docs/Sheets, kelas online", "Kondisi tercek & siap pakai"],
+        note: "Tidak menjalankan aplikasi .exe Windows bawaan secara langsung."
+      },
+      {
+        id: "LPT-WN1",
+        category: "laptop",
+        catLabel: "LAPTOP",
+        osLabel: "WINDOWS",
+        name: "Laptop Windows Kantoran / Kuliah",
+        price: 2850000,
+        specs: ["Sistem operasi Windows sesuai deskripsi", "Mendukung aplikasi Windows standar", "Kelengkapan unit + charger"],
+        note: "Pastikan cek detail spesifikasi & kondisi fisik sebelum konfirmasi."
+      },
+      {
+        id: "HP-IOS1",
+        category: "hp",
+        catLabel: "HP / IPHONE",
+        osLabel: "IOS",
+        name: "Unit iPhone Siap Pakai",
+        price: 3200000,
+        specs: ["Sistem iOS, sinyal & fungsi utama tercek", "Detail baterai & kondisi fisik sesuai catatan unit", "Kelengkapan sesuai deskripsi"],
+        note: "Perhatikan catatan kondisi unit (baru/bekas/part) sebelum transaksi."
+      },
+      {
+        id: "HP-AND1",
+        category: "hp",
+        catLabel: "HP / ANDROID",
+        osLabel: "ANDROID",
+        name: "Unit Smartphone Android",
+        price: 1650000,
+        specs: ["Sistem Android, layar & tombol fungsi normal", "Cocok komunikasi harian, sosmed, aplikasi Android", "Kelengkapan sesuai deskripsi"],
+        note: "Pastikan tipe & kapasitas memori sesuai kebutuhan kamu."
+      }
+    ];
+
+    const rupiah = (n) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
+    const grid = document.getElementById("catalogGrid");
+    const simSelect = document.getElementById("simUnit");
+
+    function renderSim() {
+      const unit = UNITS.find((u) => u.id === simSelect.value) || UNITS[0];
+      const cut = Math.round(unit.price * RETURN_RATE);
+      const back = unit.price - cut;
+      document.getElementById("simDeduction").textContent = `${rupiah(cut)} (${RETURN_RATE * 100}%)`;
+      document.getElementById("simRefund").textContent = rupiah(back);
+    }
+
+    function renderCatalog(filter = "all") {
+      grid.innerHTML = "";
+      const filtered = UNITS.filter((u) => filter === "all" || u.category === filter);
+
+      filtered.forEach((u) => {
+        const card = document.createElement("div");
+        card.className = "unit-card";
+        card.innerHTML = `
+          <div>
+            <div class="badge-row">
+              <span class="badge badge-cat">${u.catLabel}</span>
+              <span class="badge badge-os">${u.osLabel}</span>
+            </div>
+            <h3>${u.name}</h3>
+            <div class="price">${rupiah(u.price)}</div>
+            <ul class="spec-list">
+              ${u.specs.map((s) => `<li>• ${s}</li>`).join("")}
+            </ul>
+            <div class="expect-box">${u.note}</div>
+          </div>
+          <div>
+            <label class="agree-row">
+              <input type="checkbox" class="chk-agree" />
+              <span>Saya memahami detail unit (<strong>${u.catLabel} • ${u.osLabel}</strong>) dan menyetujui aturan retur/potongan.</span>
+            </label>
+            <button class="btn-wa" disabled>Pesan via WhatsApp</button>
+          </div>
+        `;
+
+        const chk = card.querySelector(".chk-agree");
+        const btn = card.querySelector(".btn-wa");
+        chk.addEventListener("change", () => { btn.disabled = !chk.checked; });
+        btn.addEventListener("click", () => {
+          const msg = encodeURIComponent(
+            `Halo Admin, saya ingin pesan unit:\n- Kategori: ${u.catLabel} (${u.osLabel})\n- Unit: ${u.name} [${u.id}]\n- Harga: ${rupiah(u.price)}\nSaya sudah membaca detail unit serta kebijakan retur & potongan.`
+          );
+          window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    UNITS.forEach((u) => {
+      const opt = document.createElement("option");
+      opt.value = u.id;
+      opt.textContent = `[${u.catLabel}] ${u.name} (${rupiah(u.price)})`;
+      simSelect.appendChild(opt);
+    });
+
+    simSelect.addEventListener("change", renderSim);
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        renderCatalog(b.dataset.filter);
+      });
+    });
+
+    renderCatalog();
+    renderSim();
+  </script>
+</body>
+</html>
