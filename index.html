@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog Laptop & HP — Pengembalian & Tukar Unit (Input Manual)</title>
+  <title>Katalog Laptop & HP — Pengembalian & Tukar Unit</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -133,7 +133,7 @@
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
 
-    select, textarea, input[type="text"], input[type="number"] {
+    select, textarea, input[type="text"] {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -250,101 +250,4 @@
 
     .btn-wa-exchange {
       margin-top: 12px;
-      padding: 11px 16px;
-      border-radius: 10px;
-      border: none;
-      background: var(--ok);
-      color: #052e16;
-      font-weight: 800;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>Katalog Laptop &amp; HP — Pengembalian &amp; Tukar Unit</h1>
-      <p>Daftar unit laptop dan HP dengan info sistem/ekspektasi unit serta form pengembalian / tukar tambah unit dengan pengisian harga manual.</p>
-    </header>
-
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">Semua Unit</button>
-      <button class="filter-btn" data-filter="laptop">Laptop</button>
-      <button class="filter-btn" data-filter="hp">HP / Smartphone</button>
-    </div>
-
-    <div class="grid" id="catalogGrid"></div>
-
-    <section class="panel" id="returnSection">
-      <h2>Form Pengajuan Pengembalian Unit</h2>
-      <p class="sub">Pilih unit, isi harga transaksi unit secara manual, tulis alasan pengembalian, lalu klik tombol kirim alasan.</p>
-
-      <div class="row-2">
-        <div class="field">
-          <label for="returnUnit">Unit yang Diajukan Kembali</label>
-          <select id="returnUnit"></select>
-        </div>
-        <div class="field">
-          <label for="manualOldPrice">Harga Unit Lama (Isi Manual, Rp)</label>
-          <input type="number" id="manualOldPrice" min="0" step="1000" placeholder="Ketik harga beli unit (contoh: 1500000)" />
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="returnReason">Penjelasan Alasan Pengembalian</label>
-        <textarea id="returnReason" placeholder="Jelaskan alasan pengembalian (misalnya: minta Windows padahal unit Chromebook / tidak sesuai ekspektasi)..."></textarea>
-      </div>
-
-      <label class="chk-line">
-        <input type="checkbox" id="returnAgree" />
-        <span>Saya memahami bahwa pengajuan ini <strong>belum tentu memenuhi syarat pengembalian</strong>, dan apabila memenuhi syarat akan dikenakan <strong>potongan 50%</strong> (belum termasuk ongkir).</span>
-      </label>
-
-      <button class="btn-submit" id="btnSendReason">Kirim Alasan Pengembalian</button>
-
-      <div class="status-box" id="statusBox">
-        <div class="check-title">✓ Kiriman anda telah di kirimkan</div>
-        <div class="warn-box">
-          <strong>Pemberitahuan Penting:</strong> Pengajuan pengembalian Anda <strong>belum tentu memenuhi syarat pengembalian</strong>. <strong>Apabila memenuhi syarat pengembalian, PASTI ada potongan 50%</strong> dari harga unit yang diinputkan.
-        </div>
-
-        <div class="calc-summary">
-          <div class="calc-card">
-            <small>Harga Unit Lama (Input Manual)</small>
-            <strong id="sumOrigPrice">Rp 0</strong>
-          </div>
-          <div class="calc-card">
-            <small>Potongan Jika Memenuhi Syarat (50%)</small>
-            <strong id="sumCut50" style="color: #fca5a5;">Rp 0 (50%)</strong>
-          </div>
-          <div class="calc-card">
-            <small>Estimasi Maksimal Kembali (Setelah Potongan 50%)</small>
-            <strong id="sumBack50" style="color: #86efac;">Rp 0</strong>
-          </div>
-        </div>
-
-        <div class="action-row">
-          <button class="btn-wa-retur" id="btnWaRetur">Lanjut Konfirmasi Retur ke WA (Potongan 50%)</button>
-          <button class="btn-cancel-retur" id="btnCancelRetur">Barang Tidak Jadi Dikembalikan — Tambah Uang &amp; Beli Unit di Sini</button>
-        </div>
-
-        <div class="exchange-box" id="exchangeBox">
-          <h3 style="margin-bottom: 6px;">Opsi Batal Retur: Tambah Uang &amp; Beli Unit Sesuai Ekspektasi di Sini</h3>
-          <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">
-            Barang tidak jadi dikembalikan lewat jalur retur potongan 50%. Pilih unit pengganti dan isi harga unit baru secara manual untuk dikirim sesuai ekspektasi pelanggan.
-          </p>
-
-          <div class="row-2">
-            <div class="field">
-              <label for="newUnitSelect">Pilih Unit Pengganti</label>
-              <select id="newUnitSelect"></select>
-            </div>
-            <div class="field">
-              <label for="manualNewPrice">Harga Unit Baru (Isi Manual, Rp)</label>
-              <input type="number" id="manualNewPrice" min="0" step="1000" placeholder="Ketik harga unit baru sesuai kesepakatan" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="customerAddress">Alamat Pengiriman Tujuan</label>
-            <input type="text" id="customerAddress" placeholder="Masukkan alamat lengkap tujuan pengiriman..."
+      padding: 11px 16
